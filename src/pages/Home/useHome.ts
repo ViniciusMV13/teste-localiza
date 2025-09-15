@@ -43,3 +43,4 @@ export const useHome = (): UseHomeReturn => {
     error: error ? (error as Error).message : null,
   };
 };
+

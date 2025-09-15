@@ -1,6 +1,5 @@
 import StarRating from "./StarRating";
 import { useNavigate } from 'react-router-dom';
-import { formatPrice, calculateInstallment } from '@/lib/utils';
 
 interface CardProps {
   id: number;
@@ -10,10 +9,25 @@ interface CardProps {
   image: string;
 }
 
+// Função para formatar preço com vírgula decimal e ponto para milhares
+const formatPrice = (price: string): string => {
+  const numPrice = Number(price);
+  return numPrice.toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+};
+
 export default function Card(props: CardProps) {
   const navigate = useNavigate();
   const formattedPrice = formatPrice(props.price);
-  const installmentValue = calculateInstallment(props.price);
+
+  // Cálculo das parcelas mantendo a precisão sem arredondamento
+  const installmentValueNum = Math.floor((Number(props.price) / 10) * 100) / 100;
+  const installmentValue = installmentValueNum.toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 
   const handleCardClick = () => {
     navigate(`/produto/${props.id}`);

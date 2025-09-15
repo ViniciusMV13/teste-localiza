@@ -19,3 +19,6 @@ export default function ButtonCustom({ text, onClick, variant }: { variant?: 'de
     </button>
   );
 }
+
+
+

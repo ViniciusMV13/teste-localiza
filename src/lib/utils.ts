@@ -21,3 +21,5 @@ export function calculateInstallment(price: number | string, installments: numbe
     maximumFractionDigits: 2,
   });
 }
+
+

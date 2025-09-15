@@ -37,3 +37,4 @@ export const useProductsID = (): UseProductsReturn => {
     errorCarousel: error ? (error as Error).message : null,
   };
 };
+

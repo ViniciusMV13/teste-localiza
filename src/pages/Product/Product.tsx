@@ -46,7 +46,7 @@ export default function Product() {
   return (
     <>
       <div className="flex flex-col max-w-[1420px]  px-4 lg:px-12.5 py-12.5 mx-auto gap-9">
-        <div className='bg-gray-300 min-w-[550px] flex flex-col lg:flex-row rounded-[20px] justify-between px-4 py-4 sm:px-6 sm:py-6 xl:py-12.5 xl:px-12.5  gap-10'>
+        <div className='bg-gray-300 w-full flex flex-col lg:flex-row rounded-[20px] justify-between px-4 py-4 sm:px-6 sm:py-6 xl:py-12.5 xl:px-12.5 gap-10 overflow-hidden'>
 
           <div className='flex flex-col md:flex-row bg-white md:h-[500px]  lg:max-w-[740px] xl:max-w-full rounded-[20px] w-full p-5 gap-5'>
 
@@ -74,11 +74,14 @@ export default function Product() {
           <ProductPurchase
             formattedPrice={formattedPrice}
             formattedInstallment={formattedInstallment}
+            product={product!}
           />
         </div>
+      </div>
 
-        <div className='flex flex-col gap-9 text-2xl text-success font-bold px-4 lg:px-0.5'>
-          <p>Produtos que você pode gostar</p>
+      <div className="flex flex-col max-w-[1420px] px-4 lg:px-12.5 mx-auto">
+        <div className='flex flex-col gap-9 text-2xl font-bold px-4 lg:px-0.5'>
+          <p className='text-success'>Produtos que você pode gostar</p>
           <CarouselEdited
             items={carouselItems}
             loading={loading}
@@ -99,3 +102,5 @@ export default function Product() {
     </>
   );
 }
+
+

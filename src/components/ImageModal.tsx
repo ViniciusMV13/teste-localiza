@@ -40,7 +40,6 @@ export default function ImageModal({
           </button>
         )}
 
-        {/* Botão próximo */}
         {images.length > 1 && (
           <button
             onClick={() => onNavigate('next')}
@@ -50,7 +49,6 @@ export default function ImageModal({
           </button>
         )}
 
-        {/* Imagem principal */}
         <div className="flex items-center justify-center">
           <img
             src={images[currentIndex]}
@@ -59,12 +57,10 @@ export default function ImageModal({
           />
         </div>
 
-        {/* Indicador de posição */}
         <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white bg-black bg-opacity-50 px-3 py-1 rounded-full">
           {currentIndex + 1} / {images.length}
         </div>
 
-        {/* Thumbnails na parte inferior */}
         {images.length > 1 && (
           <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 flex gap-2 bg-white bg-opacity-50 p-2 rounded-lg max-w-[90vw] overflow-x-auto">
             {images.map((image, index) => (
@@ -83,3 +79,5 @@ export default function ImageModal({
     </div>
   );
 }
+
+

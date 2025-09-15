@@ -50,3 +50,4 @@ export const useSearchProducts = (search: string, limit: number = 30) => {
     enabled: !!search && search.length > 2,
   });
 };
+

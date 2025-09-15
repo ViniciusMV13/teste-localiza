@@ -59,3 +59,4 @@ export const useProductImages = ({ product }: UseProductImagesProps) => {
     setCurrentImageIndex,
   };
 };
+
